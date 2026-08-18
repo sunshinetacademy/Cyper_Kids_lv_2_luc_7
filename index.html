@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحاضرة السابعة: أمان وسائل التواصل الاجتماعي | حراس المستقبل الرقمي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.8;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        h2 {
+            color: #5b21b6;
+            font-size: 2em;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #f093fb;
+        }
+        
+        h3 {
+            color: #7c3aed;
+            font-size: 1.5em;
+            margin: 25px 0 15px;
+        }
+        
+        h4 {
+            color: #8b5cf6;
+            font-size: 1.2em;
+            margin: 20px 0 10px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+            border-right: 5px solid #3b82f6;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            border-right: 5px solid #ef4444;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .success-box {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            border-right: 5px solid #10b981;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .tip-box {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-right: 5px solid #f59e0b;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .platform-card {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .platform-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .platform-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .risk-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .risk-list li {
+            background: #f8fafc;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-right: 4px solid #ef4444;
+        }
+        
+        .best-practices {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .best-practices li {
+            background: #f0fdf4;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-right: 4px solid #10b981;
+        }
+        
+        .privacy-settings {
+            background: #faf5ff;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .setting-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-right: 4px solid #8b5cf6;
+        }
+        
+        .quiz-section {
+            background: linear-gradient(135deg, #faf5ff, #f3e8ff);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+        
+        .quiz-options {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .quiz-options li {
+            background: #f8fafc;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .quiz-options li:hover {
+            background: #e0e7ff;
+        }
+        
+        .scenario-box {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-right: 5px solid #f59e0b;
+        }
+        
+        .statistics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #5b21b6;
+        }
+        
+        ul, ol {
+            margin: 15px 0;
+            padding-right: 30px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+        
+        .highlight {
+            background: #fef3c7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8em; }
+            h2 { font-size: 1.5em; }
+            .content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📱 المحاضرة السابعة: أمان وسائل التواصل الاجتماعي</h1>
+            <p class="subtitle">حماية خصوصيتك وبياناتك في عالم السوشيال ميديا</p>
+        </header>
+        
+        <div class="content">
+            <h2>🎯 مقدمة: لماذا أمان وسائل التواصل الاجتماعي مهم؟</h2>
+            <p>
+                وسائل التواصل الاجتماعي أصبحت جزءاً لا يتجزأ من حياتنا اليومية. نستخدمها للتواصل مع الأصدقاء، مشاركة الصور والفيديوهات، متابعة الأخبار، والتعبير عن آرائنا. لكن مع هذه الفوائد الكبيرة تأتي <span class="highlight">مخاطر أمنية جسيمة</span> يجب أن نكون على دراية بها.
+            </p>
+            
+            <div class="statistics">
+                <div class="stat-card">
+                    <div class="stat-number">4.9B</div>
+                    <p>مستخدم نشط لوسائل التواصل الاجتماعي حول العالم</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2.5h</div>
+                    <p>متوسط الوقت اليومي الذي يقضيه المستخدمون على السوشيال ميديا</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">60%</div>
+                    <p>من المستخدمين لا يعرفون كيفية حماية خصوصيتهم</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">75%</div>
+                    <p>من الاختراقات تتم عبر الهندسة الاجتماعية على السوشيال ميديا</p>
+                </div>
+            </div>
+            
+            <h2>📊 أشهر منصات التواصل الاجتماعي ومخاطرها</h2>
+            
+            <div class="platform-grid">
+                <div class="platform-card">
+                    <div class="platform-icon">📘</div>
+                    <h3>Facebook</h3>
+                    <p>أكبر منصة تواصل اجتماعي</p>
+                    <ul style="text-align: right; margin-top: 15px;">
+                        <li>جمع بيانات واسع</li>
+                        <li>إعلانات مستهدفة</li>
+                        <li>مخاطر الخصوصية</li>
+                    </ul>
+                </div>
+                
+                <div class="platform-card">
+                    <div class="platform-icon"></div>
+                    <h3>Instagram</h3>
+                    <p>مشاركة الصور والفيديوهات</p>
+                    <ul style="text-align: right; margin-top: 15px;">
+                        <li>تتبع الموقع الجغرافي</li>
+                        <li>مخاطر التنمر</li>
+                        <li>إدمان الاستخدام</li>
+                    </ul>
+                </div>
+                
+                <div class="platform-card">
+                    <div class="platform-icon"></div>
+                    <h3>Twitter/X</h3>
+                    <p>منصة التدوينات القصيرة</p>
+                    <ul style="text-align: right; margin-top: 15px;">
+                        <li>انتشار المعلومات المضللة</li>
+                        <li>حسابات مزيفة</li>
+                        <li>التنمر الإلكتروني</li>
+                    </ul>
+                </div>
+                
+                <div class="platform-card">
+                    <div class="platform-icon">🎵</div>
+                    <h3>TikTok</h3>
+                    <p>فيديوهات قصيرة</p>
+                    <ul style="text-align: right; margin-top: 15px;">
+                        <li>جمع بيانات مكثف</li>
+                        <li>مخاطر على الأطفال</li>
+                        <li>تحديات خطيرة</li>
+                    </ul>
+                </div>
+                
+                <div class="platform-card">
+                    <div class="platform-icon">💼</div>
+                    <h3>LinkedIn</h3>
+                    <p>شبكة مهنية</p>
+                    <ul style="text-align: right; margin-top: 15px;">
+                        <li>تصيد احترافي</li>
+                        <li>سرقة الهوية المهنية</li>
+                        <li>معلومات حساسة</li>
+                    </ul>
+                </div>
+                
+                <div class="platform-card">
+                    <div class="platform-icon"></div>
+                    <h3>Snapchat</h3>
+                    <p>رسائل مؤقتة</p>
+                    <ul style="text-align: right; margin-top: 15px;">
+                        <li>وهم الأمان</li>
+                        <li>التقاط الشاشة</li>
+                        <li>مشاركة الموقع</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h2>⚠️ المخاطر الرئيسية لوسائل التواصل الاجتماعي</h2>
+            
+            <h3>1. انتهاك الخصوصية</h3>
+            <ul class="risk-list">
+                <li><strong>جمع البيانات:</strong> المنصات تجمع معلومات شخصية واسعة النطاق</li>
+                <li><strong>تتبع الموقع:</strong> معرفة مكانك الحالي وتاريخ تحركاتك</li>
+                <li><strong>تحليل السلوك:</strong> فهم عاداتك واهتماماتك للتأثير عليك</li>
+                <li><strong>مشاركة البيانات:</strong> بيع معلوماتك لجهات ثالثة</li>
+            </ul>
+            
+            <h3>2. التنمر الإلكتروني (Cyberbullying)</h3>
+            <ul class="risk-list">
+                <li><strong>التنمر المباشر:</strong> رسائل مسيئة وتعليقات مؤذية</li>
+                <li><strong>نشر الشائعات:</strong> نشر معلومات كاذبة عن الضحية</li>
+                <li><strong>الانتحال:</strong> إنشاء حسابات مزيفة باسم الضحية</li>
+                <li><strong>الاستبعاد:</strong> استبعاد شخص من المجموعات والنقاشات</li>
+                <li><strong>التحرش:</strong> رسائل غير مرغوبة ومحتوى غير لائق</li>
+            </ul>
+            
+            <div class="warning-box">
+                <h4>⚠️ إحصائيات التنمر الإلكتروني:</h4>
+                <ul>
+                    <li>37% من الشباب يتعرضون للتنمر الإلكتروني</li>
+                    <li>1 من كل 3 شباب يتعرضون للتهديدات عبر الإنترنت</li>
+                    <li>الضحايا أكثر عرضة للاكتئاب والقلق بنسبة 2-9 مرات</li>
+                </ul>
+            </div>
+            
+            <h3>3. الهندسة الاجتماعية والتصيد</h3>
+            <ul class="risk-list">
+                <li><strong>التصيد الاحتيالي:</strong> رسائل مزيفة لسرقة البيانات</li>
+                <li><strong>انتحال الهوية:</strong> حسابات مزيفة تنتحل شخصيات معروفة</li>
+                <li><strong>التلاعب العاطفي:</strong> استغلال المشاعر للحصول على معلومات</li>
+                <li><strong>الروابط الضارة:</strong> روابط تؤدي لمواقع خبيثة</li>
+                <li><strong>التطبيقات المزيفة:</strong> تطبيقات تسرق البيانات</li>
+            </ul>
+            
+            <h3>4. البصمة الرقمية السلبية</h3>
+            <ul class="risk-list">
+                <li><strong>المحتوى الدائم:</strong> ما تنشره يبقى للأبد حتى بعد الحذف</li>
+                <li><strong>التأثير على المستقبل:</strong> أرباب العمل يفحصون ملفاتك</li>
+                <li><strong>السمعة الرقمية:</strong> سمعتك على الإنترنت تؤثر على حياتك</li>
+                <li><strong>السرقة الرقمية:</strong> سرقة صورك ومحتواك</li>
+            </ul>
+            
+            <h3>5. الإدمان الرقمي</h3>
+            <ul class="risk-list">
+                <li><strong>إضاعة الوقت:</strong> ساعات طويلة بدون فائدة</li>
+                <li><strong>التأثير على الصحة:</strong> قلة النوم، القلق، الاكتئاب</li>
+                <li><strong>العزلة الاجتماعية:</strong> انخفاض التفاعل الحقيقي</li>
+                <li><strong>انخفاض الإنتاجية:</strong> تأثير على الدراسة والعمل</li>
+            </ul>
+            
+            <h2>🔒 إعدادات الخصوصية الأساسية</h2>
+            
+            <div class="privacy-settings">
+                <h3>📱 إعدادات الخصوصية على Facebook</h3>
+                <div class="setting-item">
+                    <h4>1. من يمكنه رؤية منشوراتك؟</h4>
+                    <p><strong>الإعداد الآمن:</strong> الأصدقاء فقط (Friends Only)</p>
+                    <p>تجنب: عام (Public) - أي شخص يمكنه رؤية منشوراتك</p>
+                </div>
+                
+                <div class="setting-item">
+                    <h4>2. من يمكنه إرسال طلبات الصداقة؟</h4>
+                    <p><strong>الإعداد الآمن:</strong> أصدقاء الأصدقاء (Friends of Friends)</p>
+                    <p>تجنب: الجميع (Everyone) - الغرباء يمكنهم إضافتك</p>
+                </div>
+                
+                <div class="setting-item">
+                    <h4>3. من يمكنه رؤية معلوماتك الشخصية؟</h4>
+                    <p><strong>الإعداد الآمن:</strong> الأصدقاء فقط أو فقط أنا</p>
+                    <p>تجنب: عام - معلوماتك متاحة للجميع</p>
+                </div>
+                
+                <div class="setting-item">
+                    <h4>4. من يمكنه التعليق على منشوراتك؟</h4>
+                    <p><strong>الإعداد الآمن:</strong> الأصدقاء فقط</p>
+                    <p>تجنب: الجميع - الغرباء يمكنهم التعليق</p>
+                </div>
+                
+                <div class="setting-item">
+                    <h4>5. إعدادات الموقع الجغرافي</h4>
+                    <p><strong>الإعداد الآمن:</strong> إيقاف مشاركة الموقع</p>
+                    <p>تجنب: مشاركة الموقع تلقائياً مع كل منشور</p>
+                </div>
+            </div>
+            
+            <div class="privacy-settings">
+                <h3>📸 إعدادات الخصوصية على Instagram</h3>
+                <div class="setting-item">
+                    <h4>1. الحساب الخاص (Private Account)</h4>
+                    <p><strong>الإعداد الآمن:</strong> تفعيل الحساب الخاص</p>
+                    <p>يجب الموافقة على كل متابع جديد</p>
+                </div>
+                
+                <div class="setting-item">
+                    <h4>2. القصص (Stories)</h4>
+                    <p><strong>الإعداد الآمن:</strong> إخفاء القصص عن أشخاص محددين</p>
+                    <p>التحكم في من يرى قصصك</p>
+                </div>
+                
+                <div class="setting-item">
+                    <h4>3. الرسائل المباشرة (DM)</h4>
+                    <p><strong>الإعداد الآمن:</strong> الرسائل من المتابعين فقط</p>
+                    <p>تجنب: قبول رسائل من الغرباء</p>
+                </div>
+                
+                <div class="setting-item">
+                    <h4>4. العلامات (Tags)</h4>
+                    <p><strong>الإعداد الآمن:</strong> الموافقة اليدوية على العلامات</p>
+                    <p>التحكم في من يمكنه وضع علامة عليك</p>
+                </div>
+                
+                <div class="setting-item">
+                    <h4>5. النشاط والحالة</h4>
+                    <p><strong>الإعداد الآمن:</strong> إخفاء حالة النشاط</p>
+                    <p>إخفاء متى كنت نشطاً آخر مرة</p>
+                </div>
+            </div>
+            
+            <div class="privacy-settings">
+                <h3>🐦 إعدادات الخصوصية على Twitter/X</h3>
+                <div class="setting-item">
+                    <h4>1. حماية التغريدات</h4>
+                    <p><strong>الإعداد الآمن:</strong> تفعيل الحساب المحمي</p>
+                    <p>يجب الموافقة على كل متابع جديد</p>
+                </div>
+                
+                <div class="setting-item">
+                    <h4>2. الرسائل المباشرة</h4>
+                    <p><strong>الإعداد الآمن:</strong> الرسائل من المتابعين فقط</p>
+                    <p>تجنب: قبول رسائل من الجميع</p>
+                </div>
+                
+                <div class="setting-item">
+                    <h4>3. الموقع الجغرافي</h4>
+                    <p><strong>الإعداد الآمن:</strong> إيقاف مشاركة الموقع</p>
+                    <p>إزالة الموقع من التغريدات</p>
+                </div>
+                
+                <div class="setting-item">
+                    <h4>4. الاكتشاف والإعلانات</h4>
+                    <p><strong>الإعداد الآمن:</strong> تقليل التتبع للإعلانات</p>
+                    <p>الحد من مشاركة البيانات مع المعلنين</p>
+                </div>
+                
+                <div class="setting-item">
+                    <h4>5. الأمان وتسجيل الدخول</h4>
+                    <p><strong>الإعداد الآمن:</strong> تفعيل المصادقة الثنائية (2FA)</p>
+                    <p>استخدام كلمة مرور قوية وفريدة</p>
+                </div>
+            </div>
+            
+            <h2>🛡️ أفضل الممارسات للأمان على السوشيال ميديا</h2>
+            
+            <ul class="best-practices">
+                <li>
+                    <strong>✅ استخدم كلمات مرور قوية وفريدة:</strong>
+                    <p>كلمة مرور مختلفة لكل منصة، استخدم مدير كلمات المرور، فعّل المصادقة الثنائية</p>
+                </li>
+                
+                <li>
+                    <strong>✅ راجع إعدادات الخصوصية بانتظام:</strong>
+                    <p>المنصات تحدث إعداداتها باستمرار، راجعها كل شهر على الأقل</p>
+                </li>
+                
+                <li>
+                    <strong>✅ كن حذراً في قبول طلبات الصداقة:</strong>
+                    <p>لا تقبل طلبات من أشخاص لا تعرفهم، تحقق من الحسابات المشبوهة</p>
+                </li>
+                
+                <li>
+                    <strong>✅ فكر قبل النشر:</strong>
+                    <p>تذكر أن ما تنشره يبقى للأبد، اسأل نفسك: هل أريد أن يرى هذا الجميع؟</p>
+                </li>
+                
+                <li>
+                    <strong>✅ لا تشارك معلومات حساسة:</strong>
+                    <p>العنوان، رقم الهاتف، معلومات مالية، خطط السفر، الموقع الحالي</p>
+                </li>
+                
+                <li>
+                    <strong>✅ احذر من الروابط المشبوهة:</strong>
+                    <p>لا تنقر على روابط من مصادر غير معروفة، تحقق من الرابط قبل النقر</p>
+                </li>
+                
+                <li>
+                    <strong>✅ أبلغ عن المحتوى المسيء:</strong>
+                    <p>استخدم أدوات الإبلاغ في المنصة، لا تتفاعل مع المتنمرين</p>
+                </li>
+                
+                <li>
+                    <strong>✅ حدد وقت الاستخدام:</strong>
+                    <p>استخدم أدوات التحكم في الوقت، خذ فترات راحة منتظمة</p>
+                </li>
+                
+                <li>
+                    <strong>✅ علم أطفالك الأمان الرقمي:</strong>
+                    <p>ناقش المخاطر معهم، ضع قواعد واضحة للاستخدام</p>
+                </li>
+                
+                <li>
+                    <strong>✅ احتفظ بنسخ احتياطية:</strong>
+                    <p>احفظ صورك ومحتواك المهم في أماكن آمنة خارج المنصات</p>
+                </li>
+            </ul>
+            
+            <h2>🎭 كيفية التعرف على الحسابات المزيفة والمحتوى المشبوه</h2>
+            
+            <div class="info-box">
+                <h3>🔍 علامات الحساب المزيف:</h3>
+                <ul>
+                    <li><strong>صورة شخصية:</strong> صورة عامة أو مسروقة، لا صور شخصية حقيقية</li>
+                    <li><strong>عدد المتابعين:</strong> عدد قليل من المتابعين مقارنة بمتابعة الكثيرين</li>
+                    <li><strong>النشاط:</strong> حساب جديد مع نشاط مكثف فجأة</li>
+                    <li><strong>المحتوى:</strong> محتوى مكرر أو غير متناسق</li>
+                    <li><strong>المعلومات:</strong> معلومات شخصية ناقصة أو مشبوهة</li>
+                    <li><strong>الطلبات:</strong> يطلب معلومات شخصية أو مالية</li>
+                </ul>
+            </div>
+            
+            <div class="info-box">
+                <h3>️ علامات المحتوى المشبوه:</h3>
+                <ul>
+                    <li><strong>عناوين مبالغ فيها:</strong> "صدمة!"، "لن تصدق!"، "عاجل!"</li>
+                    <li><strong>أخطاء إملائية:</strong> أخطاء كثيرة في الكتابة</li>
+                    <li><strong>مصادر مجهولة:</strong> لا يوجد مصدر موثوق للمعلومات</li>
+                    <li><strong>طلب عاجل:</strong> "تصرف الآن!"، "فرصة محدودة!"</li>
+                    <li><strong>روابط مشبوهة:</strong> روابط قصيرة أو من مواقع غير معروفة</li>
+                    <li><strong>طلب معلومات:</strong> يطلب بيانات شخصية أو مالية</li>
+                </ul>
+            </div>
+            
+            <h2>🚨 كيفية التعامل مع التنمر الإلكتروني</h2>
+            
+            <div class="warning-box">
+                <h3>🛑 خطوات التعامل مع التنمر:</h3>
+                <ol>
+                    <li><strong>لا ترد:</strong> الرد قد يزيد الموقف سوءاً</li>
+                    <li><strong>احفظ الأدلة:</strong> التقط لقطات شاشة للرسائل والتعليقات</li>
+                    <li><strong>احظر المتنمر:</strong> استخدم خاصية الحظر في المنصة</li>
+                    <li><strong>أبلغ عن التنمر:</strong> استخدم أدوات الإبلاغ في المنصة</li>
+                    <li><strong>تحدث مع شخص تثق به:</strong> والد، معلم، صديق مقرب</li>
+                    <li><strong>اطلب المساعدة المهنية:</strong> إذا كان التأثير نفسياً شديداً</li>
+                </ol>
+            </div>
+            
+            <div class="success-box">
+                <h3>✅ تذكّر:</h3>
+                <ul>
+                    <li>التنمر الإلكتروني جريمة في العديد من الدول</li>
+                    <li>لست وحدك - هناك من يمكنه مساعدتك</li>
+                    <li>حفظ الأدلة مهم جداً للإبلاغ</li>
+                    <li>لا تلوم نفسك - المتنمر هو المخطئ</li>
+                </ul>
+            </div>
+            
+            <h2>📱 إدارة الوقت والإدمان الرقمي</h2>
+            
+            <div class="tip-box">
+                <h3>⏰ نصائح لإدارة الوقت:</h3>
+                <ul>
+                    <li><strong>حدد وقتاً محدداً:</strong> 30-60 دقيقة يومياً كحد أقصى</li>
+                    <li><strong>استخدم مؤقت التطبيقات:</strong> معظم الهواتف توفر هذه الميزة</li>
+                    <li><strong>أوقف الإشعارات:</strong> قلل الإشعارات غير الضرورية</li>
+                    <li><strong>أوقات بدون هاتف:</strong> أثناء الوجبات، قبل النوم، أثناء الدراسة</li>
+                    <li><strong>أنشطة بديلة:</strong> رياضة، قراءة، هوايات، تفاعل حقيقي</li>
+                </ul>
+            </div>
+            
+            <div class="warning-box">
+                <h3>⚠️ علامات الإدمان الرقمي:</h3>
+                <ul>
+                    <li>قضاء ساعات طويلة بدون وعي</li>
+                    <li>القلق عند عدم القدرة على الوصول</li>
+                    <li>إهمال responsibilities والواجبات</li>
+                    <li>اضطرابات النوم</li>
+                    <li>العزلة الاجتماعية</li>
+                    <li>فقدان الاهتمام بالأنشطة الأخرى</li>
+                </ul>
+            </div>
+            
+            <h2>🔐 حماية الأطفال على السوشيال ميديا</h2>
+            
+            <div class="info-box">
+                <h3>👨👩‍👧 نصائح للآباء:</h3>
+                <ul>
+                    <li><strong>التواصل المفتوح:</strong> ناقش المخاطر بصراحة مع أطفالك</li>
+                    <li><strong>وضع قواعد واضحة:</strong> وقت محدد، منصات مسموحة، سلوك مقبول</li>
+                    <li><strong>المراقبة المناسبة:</strong> متابعة النشاط دون انتهاك الخصوصية</li>
+                    <li><strong>التعليم المستمر:</strong> علمهم كيفية التعرف على المخاطر</li>
+                    <li><strong>القدوة الحسنة:</strong> كن مثالاً جيداً في استخدامك للتكنولوجيا</li>
+                    <li><strong>الثقة المتبادلة:</strong> ابنِ علاقة ثقة مع أطفالك</li>
+                </ul>
+            </div>
+            
+            <div class="success-box">
+                <h3>✅ أدوات الرقابة الأبوية:</h3>
+                <ul>
+                    <li><strong>Family Link (Google):</strong> للتحكم في أجهزة Android</li>
+                    <li><strong>Screen Time (Apple):</strong> لإدارة وقت الشاشة على iOS</li>
+                    <li><strong>إعدادات المنصات:</strong> معظم المنصات توفر إعدادات للأطفال</li>
+                    <li><strong>تطبيقات الرقابة:</strong> Qustodio, Net Nanny, Norton Family</li>
+                </ul>
+            </div>
+            
+            <h2> الأمان المهني على LinkedIn</h2>
+            
+            <div class="tip-box">
+                <h3>💼 نصائح للأمان المهني:</h3>
+                <ul>
+                    <li><strong>معلومات دقيقة:</strong> لا تبالغ في مؤهلاتك أو خبراتك</li>
+                    <li><strong>الخصوصية:</strong> تحكم في من يرى معلوماتك</li>
+                    <li><strong>الحذر من العروض:</strong> عروض العمل المشبوهة قد تكون احتيالاً</li>
+                    <li><strong>التواصل المهني:</strong> حافظ على طابع مهني في تفاعلاتك</li>
+                    <li><strong>حماية المعلومات:</strong> لا تشارك معلومات حساسة عن شركتك</li>
+                </ul>
+            </div>
+            
+            <h2>🎯 اختبار: اختبر معرفتك بأمان السوشيال ميديا</h2>
+            
+            <div class="quiz-section">
+                <div class="quiz-question">
+                    <h4>السؤال 1: ما هو الإعداد الأكثر أماناً لخصوصية منشوراتك على Facebook؟</h4>
+                    <ul class="quiz-options">
+                        <li>أ) عام (Public)</li>
+                        <li>ب) الأصدقاء فقط (Friends Only) ✓</li>
+                        <li>ج) الأصدقاء والأصدقاء (Friends of Friends)</li>
+                        <li>د) مخصص (Custom)</li>
+                    </ul>
+                </div>
+                
+                <div class="quiz-question">
+                    <h4>السؤال 2: ما الذي يجب عليك فعله عند收到 رسالة من شخص لا تعرفه يطلب معلومات شخصية؟</h4>
+                    <ul class="quiz-options">
+                        <li>أ) إرسال المعلومات المطلوبة</li>
+                        <li>ب) تجاهل الرسالة وحظر المرسل ✓</li>
+                        <li>ج) الرد بسؤال عن هويته</li>
+                        <li>د) مشاركة الرسالة مع الأصدقاء</li>
+                    </ul>
+                </div>
+                
+                <div class="quiz-question">
+                    <h4>السؤال 3: ما هي أفضل ممارسة لكلمات المرور على وسائل التواصل الاجتماعي؟</h4>
+                    <ul class="quiz-options">
+                        <li>أ) استخدام نفس كلمة المرور لجميع الحسابات</li>
+                        <li>ب) استخدام كلمة مرور بسيطة وسهلة التذكر</li>
+                        <li>ج) استخدام كلمة مرور فريدة وقوية لكل حساب ✓</li>
+                        <li>د) مشاركة كلمة المرور مع الأصدقاء المقربين</li>
+                    </ul>
+                </div>
+                
+                <div class="quiz-question">
+                    <h4>السؤال 4: ما هو الإجراء الصحيح عند التعرض للتنمر الإلكتروني؟</h4>
+                    <ul class="quiz-options">
+                        <li>أ) الرد على المتنمر بنفس الأسلوب</li>
+                        <li>ب) تجاهل الموقف تماماً</li>
+                        <li>ج) حفظ الأدلة، الحظر، والإبلاغ ✓</li>
+                        <li>د) حذف الحساب فوراً</li>
+                    </ul>
+                </div>
+                
+                <div class="quiz-question">
+                    <h4>السؤال 5: كم من الوقت يجب أن تقضيه يومياً على وسائل التواصل الاجتماعي؟</h4>
+                    <ul class="quiz-options">
+                        <li>أ) كلما أردت</li>
+                        <li>ب) 30-60 دقيقة كحد أقصى ✓</li>
+                        <li>ج) 3-4 ساعات</li>
+                        <li>د) لا يوجد حد محدد</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h2>📋 سيناريوهات عملية</h2>
+            
+            <div class="scenario-box">
+                <h3>🎭 السيناريو 1: طلب صداقة مشبوه</h3>
+                <p><strong>الموقف:</strong> تلقيت طلب صداقة من شخص لا تعرفه، لديه صورة شخصية جذابة وعدد قليل من الأصدقاء.</p>
+                <p><strong>التصرف الصحيح:</strong></p>
+                <ul>
+                    <li>لا تقبل الطلب فوراً</li>
+                    <li>افحص الملف الشخصي بعناية</li>
+                    <li>ابحث عن الشخص في محركات البحث</li>
+                    <li>إذا كان مشبوهاً، تجاهل الطلب أو أبلغ عنه</li>
+                </ul>
+            </div>
+            
+            <div class="scenario-box">
+                <h3>🎭 السيناريو 2: رسالة تصيد</h3>
+                <p><strong>الموقف:</strong> تلقيت رسالة تقول إن حسابك سيُغلق unless تقوم بتحديث معلوماتك عبر رابط مرفق.</p>
+                <p><strong>التصرف الصحيح:</strong></p>
+                <ul>
+                    <li>لا تنقر على الرابط</li>
+                    <li>تحقق من المرسل</li>
+                    <li>ادخل إلى المنصة مباشرة (وليس عبر الرابط)</li>
+                    <li>أبلغ عن الرسالة كرسالة تصيد</li>
+                </ul>
+            </div>
+            
+            <div class="scenario-box">
+                <h3>🎭 السيناريو 3: تنمر في التعليقات</h3>
+                <p><strong>الموقف:</strong> شخص يترك تعليقات مسيئة ومتكررة على منشوراتك.</p>
+                <p><strong>التصرف الصحيح:</strong></p>
+                <ul>
+                    <li>لا ترد على التعليقات المسيئة</li>
+                    <li>احفظ لقطات شاشة كدليل</li>
+                    <li>احظر الشخص فوراً</li>
+                    <li>أبلغ عن التنمر للمنصة</li>
+                    <li>تحدث مع شخص تثق به إذا تأثرت نفسياً</li>
+                </ul>
+            </div>
+            
+            <h2> خلاصة المحاضرة</h2>
+            
+            <div class="success-box">
+                <h3>✅ النقاط الرئيسية:</h3>
+                <ul>
+                    <li>وسائل التواصل الاجتماعي أدوات قوية لكنها تحمل مخاطر</li>
+                    <li>الخصوصية مسؤولية شخصية - راجع إعداداتك بانتظام</li>
+                    <li>التنمر الإلكتروني جريمة - لا تتسامح معه</li>
+                    <li>البصمة الرقمية دائمة - فكر قبل النشر</li>
+                    <li>إدارة الوقت ضرورية لتجنب الإدمان</li>
+                    <li>التعليم والتواصل المفتوح أساسيان لحماية الأطفال</li>
+                    <li>الأمان المهني مهم على LinkedIn</li>
+                    <li>الشك الصحي يحميك من الاحتيال</li>
+                </ul>
+            </div>
+            
+            <div class="tip-box">
+                <h3>💡 تذكّر دائماً:</h3>
+                <p>
+                    الإنترنت مكان رائع للتواصل والتعلم، لكنه يتطلب وعياً وحذراً. 
+                    أنت مسؤول عن حماية بياناتك وسمعتك الرقمية. 
+                    استخدم التكنولوجيا بذكاء وأمان، واستمتع بفوائدها دون الوقوع في مخاطرها.
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
